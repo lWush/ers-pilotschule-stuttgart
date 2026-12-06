@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilotschule Ernährungskultur für Stuttgart – Projektinformationen | Ernährungsrat StadtRegion Stuttgart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Exact Google Font families used on ernaehrungsrat-stuttgart.de -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,400&family=Varta:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       FIXED HEADER (Faithful to ernaehrungsrat-stuttgart.de Webflow Navbar)
+       ======================================================================= -->
+  <div role="banner" class="navbar_component">
+    <div class="nav-background"></div>
+    <div class="page-padding">
+      <div class="navbar2_container">
+        <a href="https://www.ernaehrungsrat-stuttgart.de/" target="_blank" rel="noopener noreferrer" class="navbar_logo-link" aria-label="Ernährungsrat StadtRegion Stuttgart">
+          <img
+            src="https://cdn.prod.website-files.com/62cc27ca7742b46e7a5cfac2/62cc27ca7742b46ae25cfb05_ERS_Logo_180.svg"
+            alt="Ernährungsrat StadtRegion Stuttgart Logo"
+            class="navbar_logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <span class="navbar_logo-fallback" style="display:none;">
+            <strong>Ernährungsrat</strong>
+            <small>StadtRegion Stuttgart</small>
+          </span>
+        </a>
+
+        <nav class="navbar2_menu" id="mainNav" aria-label="Hauptnavigation">
+          <div class="nav-dropdown">
+            <a href="https://www.ernaehrungsrat-stuttgart.de/ueber-uns" target="_blank" rel="noopener noreferrer" class="navbar2_link">
+              <span data-i18n="nav1">Der Ernährungsrat</span>
+              <span class="nav-chevron" aria-hidden="true">▾</span>
+            </a>
+            <div class="navbar2_dropdown-list">
+              <a href="https://www.ernaehrungsrat-stuttgart.de/ueber-uns" target="_blank" rel="noopener noreferrer">Über uns</a>
+              <a href="https://www.ernaehrungsrat-stuttgart.de/verein" target="_blank" rel="noopener noreferrer">Struktur</a>
+              <a href="https://www.ernaehrungsrat-stuttgart.de/team" target="_blank" rel="noopener noreferrer">Team</a>
+              <a href="https://www.ernaehrungsrat-stuttgart.de/foerderpartner" target="_blank" rel="noopener noreferrer">Förderpartner</a>
+            </div>
+          </div>
+
+          <div class="nav-dropdown">
+            <a href="https://www.ernaehrungsrat-stuttgart.de/projekte-erst" target="_blank" rel="noopener noreferrer" class="navbar2_link is-current">
+              <span data-i18n="nav2">Die Arbeit des ER</span>
+              <span class="nav-chevron" aria-hidden="true">▾</span>
+            </a>
+            <div class="navbar2_dropdown-list">
+              <a href="https://www.ernaehrungsrat-stuttgart.de/themenfelder" target="_blank" rel="noopener noreferrer">Ein Überblick</a>
+              <a href="https://www.ernaehrungsrat-stuttgart.de/arbeitsgruppen" target="_blank" rel="noopener noreferrer">Handlungsbereiche</a>
+              <a href="https://www.ernaehrungsrat-stuttgart.de/projekte-erst" target="_blank" rel="noopener noreferrer">Projekte</a>
+              <a href="https://www.ernaehrungsrat-stuttgart.de/lokale-akteure" target="_blank" rel="noopener noreferrer">Lokale Akteure</a>
+              <a href="https://www.ernaehrungsrat-stuttgart.de/ernaehrungsstrategie" target="_blank" rel="noopener noreferrer">Ernährungsstrategie</a>
+            </div>
+          </div>
+
+          <div class="nav-dropdown">
+            <a href="https://www.ernaehrungsrat-stuttgart.de/aktuelles" target="_blank" rel="noopener noreferrer" class="navbar2_link">
+              <span data-i18n="nav3">Aktuelles</span>
+              <span class="nav-chevron" aria-hidden="true">▾</span>
+            </a>
+            <div class="navbar2_dropdown-list">
+              <a href="https://www.ernaehrungsrat-stuttgart.de/aktuelles" target="_blank" rel="noopener noreferrer">Berichte</a>
+              <a href="https://www.ernaehrungsrat-stuttgart.de/termine" target="_blank" rel="noopener noreferrer">Termine</a>
+            </div>
+          </div>
+
+          <a href="https://www.ernaehrungsrat-stuttgart.de/kontakt" target="_blank" rel="noopener noreferrer" class="navbar2_link" data-i18n="nav4">Kontakt</a>
+        </nav>
+
+        <div class="navbar_right">
+          <!-- Matches ERS's exact orange #e08129 navbar button — upgraded into a live DE/EN toggle -->
+          <button type="button" id="langSwitchBtn" class="button-2 is-navbar2-button" aria-label="Switch language">
+            Infos in English
+          </button>
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Menü öffnen" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MAIN CONTENT (ERS Client-First .section_projekte_small + Sticky 2-Col)
+       Replaces the 20-slide PDF linked from "Mehr Informationen zum Projekt"
+       ======================================================================= -->
+  <main class="main-wrapper">
+    <section class="section_projekte_small">
+      <div class="page-padding">
+        <div class="container-large">
+          <div class="padding-vertical padding-medium">
+            <div class="_2col_component">
+
+              <!-- LEFT STICKY COLUMN: Official Zwetschge Artwork + Interactive TOC + Contact Teaser -->
+              <aside class="_2col_image-wrapper">
+                <div class="artwork-frame">
+                  <a
+                    href="https://www.ernaehrungsrat-stuttgart.de/projekt/pilotschule-ernahrungskultur-fur-stuttgart"
+                    class="button_back text-weight-bold position"
+                    data-i18n="btnBack"
+                  >Zurück</a>
+                  <img
+                    src="https://cdn.prod.website-files.com/637a4cc48c7bd828d3e486a9/69f9a54ef9703093da12473c_3_Pilotschule_Zwetschge_Gesamtmotiv.jpg"
+                    alt="Illustration Pilotschule Ernährungskultur für Stuttgart von Sarah Chand"
+                    class="project-artwork"
+                  />
+                </div>
+
+                <!-- Interactive Contents Navigation (Replaces Slide 1 static "Inhalt") -->
+                <nav class="toc-card" aria-label="Seiteninhalt">
+                  <div class="toc-title" data-i18n="tocTitle">Inhalt auf einen Blick</div>
+                  <ol class="toc-list" id="tocList">
+                    <li><a href="#kurzbeschreibung" class="toc-link active" data-section="kurzbeschreibung" data-i18n="toc1">1. Projektkurzbeschreibung</a></li>
+                    <li><a href="#vision" class="toc-link" data-section="vision" data-i18n="toc2">2. Vision bis 2035</a></li>
+                    <li><a href="#nutzen" class="toc-link" data-section="nutzen" data-i18n="toc3">3. Nutzen für die Schule</a></li>
+                    <li><a href="#ablauf" class="toc-link" data-section="ablauf" data-i18n="toc4">4. Ablauf an der Schule</a></li>
+                    <li><a href="#aufwand" class="toc-link" data-section="aufwand" data-i18n="toc5">5. Aufwand &amp; Rollenverteilung</a></li>
+                    <li><a href="#module" class="toc-link" data-section="module" data-i18n="toc6">6. Module, Themen &amp; Inhalte (1–11)</a></li>
+                  </ol>
+                </nav>
+
+                <!-- ERS Signature Contact Box (.teaser-interesse) -->
+                <div class="teaser-interesse">
+                  <p class="teaser-interesse_text" data-i18n="teaserText">
+                    Wenn Sie Interesse haben, Ihre Schule zur Pilotschule Ernährungskultur zu entwickeln, freuen wir uns über eine Nachricht. Egal ob Schulleitung, Lehrkraft, Eltern oder Förderpartner – kommen Sie gerne auf uns zu!
+                  </p>
+                  <div class="teaser-actions">
+                    <a href="mailto:info@ernaehrungsrat-stuttgart.de?subject=Pilotschule%20Ern%C3%A4hrungskultur%20Stuttgart" class="button is-linkblue" data-i18n="btnContact">Kontakt aufnehmen</a>
+                    <button type="button" id="printPageBtn" class="button is-outline-green" data-i18n="btnPrint">Als Übersicht drucken</button>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- RIGHT CONTENT COLUMN: All 20 Slides Structured into 6 Scannable Sections -->
+              <div class="_2col_text-content">
+
+                <!-- PAGE HEADER (Slide 1) -->
+                <header class="project-header">
+                  <div class="meta-strip">
+                    <span class="meta-pill" data-i18n="actionField">Aktionsfeld: Bildung und Beteiligung</span>
+                    <span class="meta-pill meta-pill-soft meta-pill-uoh">
+                      <img src="assets/uni-hohenheim-logo.svg" alt="Universität Hohenheim Logo" class="uoh-mini-logo" />
+                      <span data-i18n="coBrandPill">In Zusammenarbeit mit der Universität Hohenheim</span>
+                    </span>
+                  </div>
+                  <h1 class="heading-large text-color-green" data-i18n="pageTitle">Pilotschule Ernährungskultur für Stuttgart</h1>
+                  <p class="project-slogan" data-i18n="slogan">„Mehr als gutes Essen – From farm to fork aus Stuttgart und Umland“</p>
+                  <p class="target-groups-line">
+                    <strong data-i18n="targetLabel">Zielgruppen:</strong>
+                    <span data-i18n="targetGroups">Schüler/innen, Eltern, Erziehungsberechtigte, gesamte Schulgemeinschaft und Partner</span>
+                  </p>
+
+                  <!-- Quick Reassurance Strip (Directly answers Stage 1 Workload Question in 3 seconds) -->
+                  <div class="quick-facts" aria-label="Eckdaten">
+                    <div class="quick-fact">
+                      <strong data-i18n="qf1Val">1 Schuljahr</strong>
+                      <span data-i18n="qf1Lbl">Einstiegszeitraum</span>
+                    </div>
+                    <div class="quick-fact">
+                      <strong data-i18n="qf2Val">ca. 3–5 Termine</strong>
+                      <span data-i18n="qf2Lbl">Aufwand im 1. Jahr</span>
+                    </div>
+                    <div class="quick-fact">
+                      <strong data-i18n="qf3Val">1 Ansprechperson</strong>
+                      <span data-i18n="qf3Lbl">reicht zum Start</span>
+                    </div>
+                    <div class="quick-fact">
+                      <strong data-i18n="qf4Val">5 Basismodule</strong>
+                      <span data-i18n="qf4Lbl">+ 6 optionale Module</span>
+                    </div>
+                  </div>
+                </header>
+
+                <!-- SECTION 1: PROJEKTKURZBESCHREIBUNG (Slide 2) -->
+                <section class="content-block" id="kurzbeschreibung">
+                  <div class="block-header">
+                    <span class="block-kicker" data-i18n="s1Question">Was ist mit den Pilotschulen gemeint? Worauf lassen wir uns dabei ein?</span>
+                    <h2 class="block-title" data-i18n="s1Title">1. Projektkurzbeschreibung</h2>
+                  </div>
+                  <div class="text-rich-text">
+                    <p data-i18n="s1P1">
+                      Pilotschulen in Stuttgart testen ein ganzheitliches, inklusives Konzept zur Schulernährung und Ernährungsbildung. Schulernährung wird dabei als fester Bestandteil von Schulentwicklung verstanden. Der Weg dorthin soll in kleinen Schritten von den Pilotschulen erprobt werden mit dem Ziel einer strukturellen Verankerung guter Ernährung an Stuttgarter Schulen.
+                    </p>
+                    <p class="lead-label" data-i18n="s1P2">Mit den Pilotschulen soll ein Masterplan entstehen, der vier Ebenen berücksichtigt:</p>
+                  </div>
+
+                  <div class="four-levels-grid">
+                    <div class="level-card">
+                      <span class="level-num">01</span>
+                      <p data-i18n="s1L1">Erlebnisreiche Exkursionen, Praktika sowie Aktivitäten in der Schule im Unterricht.</p>
+                    </div>
+                    <div class="level-card">
+                      <span class="level-num">02</span>
+                      <p data-i18n="s1L2">Schulküche/-verpflegung, Qualifizierung und Professionalisierung, Ernährungsumgebung und Beschaffung.</p>
+                    </div>
+                    <div class="level-card">
+                      <span class="level-num">03</span>
+                      <p data-i18n="s1L3">Zeit, Raum und Alltagsgestaltung.</p>
+                    </div>
+                    <div class="level-card">
+                      <span class="level-num">04</span>
+                      <p data-i18n="s1L4">Medien, Akteure, Vernetzung und Governance.</p>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- SECTION 2: VISION BIS 2035 (Slide 3) -->
+                <section class="content-block" id="vision">
+                  <div class="block-header">
+                    <span class="block-kicker" data-i18n="s2Question">Worauf läuft das hinaus?</span>
+                    <h2 class="block-title" data-i18n="s2Title">2. Vision bis 2035</h2>
+                  </div>
+
+                  <div class="vision-band">
+                    <p class="vision-highlight" data-i18n="s2P1">
+                      Bis 2035 testen Pilotschulen der Stadt Stuttgart ein ganzheitliches, inklusives Konzept, das Schulernährung und Ernährungsbildung beinhaltet. Das Konzept ist dabei fester Bestandteil der Schulentwicklung. Die Pilotschulen werden als zentrale Lern- und Lebensorte für nachhaltige Ernährung verstanden.
+                    </p>
+                    <p data-i18n="s2P2">
+                      Schulträger, insbesondere die Landeshauptstadt Stuttgart, nehmen hierfür Verantwortung wahr. Durch die enge Kooperation zwischen Stadtverwaltung, Schulen, Schulverpflegung, Zivilgesellschaft und Wissenschaft wird nachhaltige Ernährung als Querschnittsthema bearbeitet – von der Lehrkräftebildung über die Schulverpflegung bis zur Partizipation von Schüler/innen und Eltern sowie einer nachhaltigen öffentlichen Beschaffung.
+                    </p>
+                    <div class="actor-chips" aria-label="Kooperationspartner der Vision 2035">
+                      <span data-i18n="actor1">Stadtverwaltung</span>
+                      <span data-i18n="actor2">Schulen</span>
+                      <span data-i18n="actor3">Schulverpflegung</span>
+                      <span data-i18n="actor4">Zivilgesellschaft</span>
+                      <span data-i18n="actor5">Wissenschaft</span>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- SECTION 3: NUTZEN FÜR DIE SCHULE (Slide 4) -->
+                <section class="content-block" id="nutzen">
+                  <div class="block-header">
+                    <span class="block-kicker" data-i18n="s3Question">Warum sollte unsere Schule mitmachen?</span>
+                    <h2 class="block-title" data-i18n="s3Title">3. Nutzen für die Schule</h2>
+                  </div>
+
+                  <div class="benefits-list" id="benefitsList">
+                    <!-- Populated from content.js -->
+                  </div>
+                </section>
+
+                <!-- SECTION 4: ABLAUF AN DER SCHULE (Slide 5) -->
+                <section class="content-block" id="ablauf">
+                  <div class="block-header">
+                    <span class="block-kicker" data-i18n="s4Question">Was passiert wann? Wie können wir mitmachen?</span>
+                    <h2 class="block-title" data-i18n="s4Title">4. Ablauf an der Schule</h2>
+                  </div>
+                  <p class="section-intro-note"><strong data-i18n="s4Timeframe">Zeitraum: zunächst ein Schuljahr</strong></p>
+
+                  <div class="semester-grid">
+                    <article class="semester-card">
+                      <div class="semester-head">
+                        <span class="semester-badge">1</span>
+                        <h3 data-i18n="sem1Title">Erstes Schulhalbjahr</h3>
+                      </div>
+                      <ul class="clean-list" id="sem1List"></ul>
+                    </article>
+
+                    <article class="semester-card">
+                      <div class="semester-head">
+                        <span class="semester-badge semester-badge-teal">2</span>
+                        <h3 data-i18n="sem2Title">Zweites Schulhalbjahr</h3>
+                      </div>
+                      <ul class="clean-list" id="sem2List"></ul>
+                    </article>
+                  </div>
+                </section>
+
+                <!-- SECTION 5: AUFWAND UND ROLLENVERTEILUNG (Slide 6) -->
+                <section class="content-block" id="aufwand">
+                  <div class="block-header">
+                    <span class="block-kicker" data-i18n="s5Question">Wie können wir das stemmen? Wie groß ist der Aufwand?</span>
+                    <h2 class="block-title" data-i18n="s5Title">5. Aufwand und Rollenverteilung</h2>
+                  </div>
+
+                  <div class="effort-callout">
+                    <strong data-i18n="s5EffortLabel">Aufwand:</strong>
+                    <span data-i18n="s5EffortText">
+                      Die Auswahl der Module erfolgt passend zu den Ressourcen der Schule und zu bestehenden oder geplanten Aktivitäten. So kann mit einer schulinternen Ansprechperson und wenig zusätzlichem Aufwand, mit einzelnen Workshops und Teamtreffen im ersten Schuljahr (ca. 3 bis 5 Termine), die Umsetzung starten und in den Folgejahren vertieft werden.
+                    </span>
+                  </div>
+
+                  <h3 class="sub-heading" data-i18n="s5RolesTitle">Rollenverteilung</h3>
+                  <div class="roles-grid">
+                    <article class="role-card">
+                      <span class="role-tag role-tag-green" data-i18n="role1Title">Schule</span>
+                      <p data-i18n="role1Text">
+                        Die Schule erklärt sich damit einverstanden, sich für eine nachhaltige Ernährungskultur im Rahmen eines ganzheitlichen, inklusiven Konzepts nach ihren Möglichkeiten einzusetzen. Damit trägt sie als Pilotschule zur Schulentwicklung bei.
+                      </p>
+                    </article>
+                    <article class="role-card">
+                      <span class="role-tag role-tag-orange" data-i18n="role2Title">Ernährungsrat StadtRegion Stuttgart</span>
+                      <p data-i18n="role2Text">
+                        Wir begleiten die Umsetzung der hier beschriebenen Module an der Schule, geben Impulse, vermitteln zu Partnern und zu strukturrelevanten Akteuren, wie z. B. dem Schulverwaltungsamt. Je nach Kapazität führen wir Aktivitäten vor Ort mit durch und setzen uns für die Replikation an weiteren Schulen ein.
+                      </p>
+                    </article>
+                    <article class="role-card">
+                      <div class="role-card-head">
+                        <span class="role-tag role-tag-teal" data-i18n="role3Title">Universität Hohenheim</span>
+                        <img src="assets/uni-hohenheim-logo.svg" alt="Universität Hohenheim Logo" class="uoh-role-logo" />
+                      </div>
+                      <p data-i18n="role3Text">
+                        Die Universität Hohenheim begleitet das Projekt in der Rolle der Evaluation und Förderung forschenden Lernens.
+                      </p>
+                    </article>
+                  </div>
+                </section>
+
+                <!-- SECTION 6: MODULE, THEMEN UND INHALTE (Slides 7–19) -->
+                <section class="content-block" id="module">
+                  <div class="block-header">
+                    <span class="block-kicker" data-i18n="s6Question">Was hat es mit den Modulen auf sich? Welche Module gibt es?</span>
+                    <h2 class="block-title" data-i18n="s6Title">6. Module, Themen und Inhalte</h2>
+                  </div>
+
+                  <div class="wsfa-intro">
+                    <p><strong data-i18n="s6CoreLbl">Module:</strong> <span data-i18n="s6CoreText">Die Module mit dem Kennzeichen „Basismodul“ erachten wir (Ernährungsrat StadtRegion Stuttgart) als Aktivitäten, die es mindestens braucht, um strukturell, ganzheitlich und mit ersten Aktionen als Pilotschule loszulegen.</span></p>
+                    <p><strong data-i18n="s6CritLbl">Kriterien:</strong> <span data-i18n="s6CritText">Anhand der Kriterien kann die Umsetzung des Moduls evaluiert werden.</span></p>
+                    <p><strong data-i18n="s6AppLbl">Modul-Anhang:</strong> <span data-i18n="s6AppText">Im Anhang (sowie den Tipps pro Modul) gibt es Hinweise, Ideen und weitere Informationen zu den Modulen.</span></p>
+                    <p><strong data-i18n="s6BgLbl">Hintergrund:</strong> <span data-i18n="s6BgText">Die Module sind angelehnt an den Whole School Food Approach (WSFA). Die hier aufgeführten Module sind ein erster Schritt zur Erreichung des WSFA-Bronzestatus oder höherer Auszeichnungen. Der WSFA ist ein Ansatz zur Förderung einer gesunden und nachhaltigen Ernährungskultur in und um Schulen herum. Der WSFA entstand im Rahmen eines EU-weiten Forschungsprojektes und bietet eine solide Basis für die Umsetzung der Pilotschule Ernährungskultur für Stuttgart.</span></p>
+                    <p class="wsfa-invite" data-i18n="s6Invite">Dies ist auch für uns ein Lernprozess, daher kommen Sie gerne ins Gespräch mit uns!</p>
+                  </div>
+
+                  <!-- Module Filter Toolbar -->
+                  <div class="module-toolbar">
+                    <div class="module-filters" role="group" aria-label="Module filtern">
+                      <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">Alle (11)</button>
+                      <button type="button" class="filter-btn" data-filter="core" data-i18n="filterCore">Basismodule (5)</button>
+                      <button type="button" class="filter-btn" data-filter="optional" data-i18n="filterOpt">1. Schuljahr: Optional (6)</button>
+                    </div>
+                    <button type="button" class="expand-all-btn" id="toggleAllModules" data-i18n="btnExpandAll">Alle Details öffnen</button>
+                  </div>
+
+                  <!-- Interactive Module Accordion List (Replaces 11 Repetitive Slides 9–19) -->
+                  <div class="modules-accordion" id="modulesAccordion">
+                    <!-- Populated dynamically from content.js -->
+                  </div>
+                </section>
+
+                <!-- COLLABORATION & CREDITS CARD (Slide 20) -->
+                <section class="credits-card">
+                  <div class="credits-top">
+                    <div class="partner-logos-row">
+                      <img
+                        src="https://cdn.prod.website-files.com/62cc27ca7742b46e7a5cfac2/62cc27ca7742b46ae25cfb05_ERS_Logo_180.svg"
+                        alt="Ernährungsrat StadtRegion Stuttgart Logo"
+                        class="partner-ers-logo"
+                        onerror="this.style.display='none';"
+                      />
+                      <span class="partner-divider" aria-hidden="true"></span>
+                      <div class="uoh-wordmark">
+                        <img src="assets/uni-hohenheim-logo.svg" alt="Universität Hohenheim Logo" class="uoh-crest" />
+                        <span class="uoh-wordmark-text">
+                          <span>UNIVERSITÄT</span>
+                          <span>HOHENHEIM</span>
+                        </span>
+                      </div>
+                    </div>
+                    <p class="credits-collab" data-i18n="creditsCollab">
+                      Dieses Projekt wurde in Zusammenarbeit des Ernährungsrats StadtRegion Stuttgart mit der Universität Hohenheim entwickelt.
+                    </p>
+                    <div class="credits-actions">
+                      <a href="mailto:info@ernaehrungsrat-stuttgart.de?subject=Pilotschule%20Ern%C3%A4hrungskultur%20Stuttgart" class="button is-green-lightgreen" data-i18n="creditsCta">Jetzt unverbindlich anfragen</a>
+                      <a
+                        href="https://cdn.prod.website-files.com/637a4cc48c7bd828d3e486a9/69fb30d9f0799a7f62641960_Die-Pilotschule-Ern%C3%A4hrungskultur-Stuttgart.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link"
+                        data-i18n="creditsPdfLink"
+                      >Informationen in Folienform öffnen ↗</a>
+                    </div>
+                  </div>
+                  <div class="credits-meta">
+                    <span><strong>Ernährungsrat StadtRegion Stuttgart e.V.</strong> · Hasenstr. 31, 70199 Stuttgart · <a href="mailto:info@ernaehrungsrat-stuttgart.de">info@ernaehrungsrat-stuttgart.de</a> · <a href="https://www.ernaehrungsrat-stuttgart.de/" target="_blank" rel="noopener noreferrer">www.ernaehrungsrat-stuttgart.de</a></span>
+                    <span data-i18n="creditsBoard">Vorstand: Bettina Lutterbeck, Christina Pittelkow-Abele, Ingo Plessing, Nuray Duman · Illustrationen: Sarah Chand, M.A. Illustration &amp; Design</span>
+                  </div>
+                </section>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER (Faithful to ernaehrungsrat-stuttgart.de #ece1d8 Linen Footer)
+       ======================================================================= -->
+  <footer class="footer_component">
+    <div class="page-padding">
+      <div class="container-large">
+        <div class="footer5_top-wrapper">
+          <div class="footer-logo-col">
+            <img
+              src="https://cdn.prod.website-files.com/62cc27ca7742b46e7a5cfac2/62cc63c86c6d5311aa5cf0a2_ERS_Patch.svg"
+              alt="Ernährungsrat StadtRegion Stuttgart Patch"
+              class="footer-patch"
+              onerror="this.style.display='none';"
+            />
+          </div>
+          <div class="footer-spacer"></div>
+          <div class="footer-spacer"></div>
+          <div class="footer-col">
+            <div class="footer5_column-heading">Der Ernährungsrat</div>
+            <a href="https://www.ernaehrungsrat-stuttgart.de/ueber-uns" target="_blank" rel="noopener noreferrer" class="footer5_link">Über uns</a>
+            <a href="https://www.ernaehrungsrat-stuttgart.de/verein" target="_blank" rel="noopener noreferrer" class="footer5_link">Verein</a>
+            <a href="https://www.ernaehrungsrat-stuttgart.de/team" target="_blank" rel="noopener noreferrer" class="footer5_link">Team</a>
+          </div>
+          <div class="footer-col">
+            <div class="footer5_column-heading">Die Arbeit des ER</div>
+            <a href="https://www.ernaehrungsrat-stuttgart.de/aktuelles" target="_blank" rel="noopener noreferrer" class="footer5_link">Aktuelles</a>
+            <a href="https://www.ernaehrungsrat-stuttgart.de/themenfelder" target="_blank" rel="noopener noreferrer" class="footer5_link">Themenfelder</a>
+            <a href="https://www.ernaehrungsrat-stuttgart.de/projekte-erst" target="_blank" rel="noopener noreferrer" class="footer5_link">Projekte</a>
+          </div>
+          <div class="footer-col">
+            <div class="footer5_column-heading">Kontakt</div>
+            <a href="https://www.ernaehrungsrat-stuttgart.de/kontakt" target="_blank" rel="noopener noreferrer" class="footer5_link">Kontakt</a>
+            <a href="https://www.ernaehrungsrat-stuttgart.de/mitgliedschaft" target="_blank" rel="noopener noreferrer" class="footer5_link">Mitglied werden</a>
+          </div>
+        </div>
+
+        <div class="line-divider"></div>
+
+        <div class="footer5_bottom-wrapper">
+          <div class="footer5_legal-list">
+            <span class="footer5_credit-text">© Ernährungsrat StadtRegion Stuttgart.</span>
+            <a href="https://www.ernaehrungsrat-stuttgart.de/kontakt" target="_blank" rel="noopener noreferrer" class="footer5_legal-link">Impressum</a>
+            <a href="https://www.ernaehrungsrat-stuttgart.de/datenschutz" target="_blank" rel="noopener noreferrer" class="footer5_legal-link">Datenschutzbestimmung</a>
+          </div>
+          <div class="footer-prototype-note" data-i18n="footerProtoNote">
+            Web-Prototyp als Ersatz für die 20-Folien-PDF · Universität Hohenheim (Communicating Sustainability)
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
