@@ -19,6 +19,8 @@ window.ERS_PAGE_CONTENT = {
       toc4: "4. Ablauf an der Schule",
       toc5: "5. Aufwand & Rollenverteilung",
       toc6: "6. Module, Themen & Inhalte (1–11)",
+      toc7: "7. Weitere Initiativen",
+      toc8: "8. Häufige Fragen (FAQ)",
       teaserText:
         "Wenn Sie Interesse haben, Ihre Schule zur Pilotschule Ernährungskultur zu entwickeln, freuen wir uns über eine Nachricht. Egal ob Lehrer/in, Elternteil, Erziehungsberechtigte oder Schulleiter/in – kommen Sie gerne auf uns zu!",
       btnContact: "Kontakt aufnehmen",
@@ -106,6 +108,17 @@ window.ERS_PAGE_CONTENT = {
       filterOpt: "1. Schuljahr: Optional (6)",
       btnExpandAll: "Alle Details öffnen",
       btnCollapseAll: "Alle schließen",
+
+      s7Question: "Noch nicht überzeugt?",
+      s7Title: "7. Weitere erfolgreiche Initiativen",
+      s7Lead: "Entdecken Sie weitere erfolgreiche Initiativen mit ähnlichen Ansätzen.",
+      moreInfoLink: "Mehr erfahren ↗",
+
+      s8Question: "Antworten auf einen Blick",
+      s8Title: "8. Häufig gestellte Fragen (FAQ)",
+      faqCount: "11 häufige Fragen rund um die Teilnahme",
+      btnExpandFaq: "Alle Antworten öffnen",
+      btnCollapseFaq: "Alle schließen",
 
       creditsCollab:
         "Dieses Projekt wurde in Zusammenarbeit des Ernährungsrats StadtRegion Stuttgart mit der Universität Hohenheim entwickelt.",
@@ -308,6 +321,117 @@ window.ERS_PAGE_CONTENT = {
         ],
         tip: "Laden Sie Betreuende/Eltern in den Speiseraum ein, wo sie sich über die Vision/Ziele informieren und das Schulessen probieren können."
       }
+    ],
+
+    initiatives: [
+      {
+        title: "SchoolFood4Change (SF4C)",
+        stat: "600+ Schulen · 18 Städte · 12 Länder",
+        text: "SchoolFood4Change (SF4C) ist ein EU-gefördertes Projekt, in dessen Rahmen der Whole School Food Approach (WSFA) entwickelt wurde. Das Projekt startete im Januar 2022 mit dem Ziel, zwei Millionen Menschen in der EU zu erreichen und mehr als 3.000 Schulen einzubeziehen. Auf diesem ganzheitlichen Ansatz basiert auch das Pilot-Schulprogramm. Der WSFA betrachtet Ernährung umfassend und stützt sich auf vier Säulen: Politik und Leitung, Ernährung und Nachhaltigkeit, Bildung und Lernen sowie Gemeinschaft und Partnerschaften. Inzwischen wurde der Ansatz an mehr als 600 Schulen in 18 Städten und zwölf europäischen Ländern erprobt.",
+        url: "https://schoolfood4change.eu/"
+      },
+      {
+        title: "Das Kopenhagener Modell",
+        stat: "90 % Bio · 900 öffentliche Küchen",
+        text: "Das Copenhagen House of Food ist eine 2007 gegründete gemeinnützige Organisation aus Dänemark. Sie entwickelte das Copenhagen Model – einen ganzheitlichen Ansatz zur Transformation der öffentlichen Gemeinschaftsverpflegung, der Ernährung, Qualität und Nachhaltigkeit verbessern soll. Ein zentrales Ziel war es, gemeinsam mit der Stadt Kopenhagen bis 2015 den Anteil ökologisch erzeugter Lebensmittel in den öffentlichen Küchen auf 90 Prozent zu erhöhen. Dieses ambitionierte Ziel wurde erreicht, ohne die Lebensmittelbudgets zu erhöhen; insgesamt waren 900 öffentliche Küchen beteiligt. Inzwischen hat die Organisation ihre Zusammenarbeit und ihren Ansatz auf weitere Teile Dänemarks ausgeweitet und unterstützt landesweit professionelle Küchen und Organisationen.",
+        url: "https://kbh-madhus.webflow.io/english/aboutus"
+      },
+      {
+        title: "Good Food at School",
+        stat: "450+ Schulen · 77.000+ Schüler:innen · 11 Länder",
+        text: "Rikolto ist eine international tätige Nichtregierungsorganisation (NGO), die den Whole School Food Approach (WSFA) in Afrika, Asien, Europa und Lateinamerika verbreitet. Mit der Initiative Good Food at School (GF@S) verfolgt Rikolto ein klares Ziel: Allen Schülerinnen und Schülern den Zugang zu gesunder, sicherer und nachhaltig erzeugter Nahrung zu ermöglichen. Die Initiative umfasst fünf Handlungsfelder: das Ernährungsumfeld, Lebensmittel-Lieferketten, Ernährungsbildung und Ernährungskompetenz, Schulgemeinschaften sowie Politik und Governance. Bis 2025 wurde GF@S in elf Ländern umgesetzt und erreichte mehr als 450 Schulen sowie über 77.000 Schülerinnen und Schüler. In Europa unterstützt Rikolto das Programm SchoolFood4Change (SF4C). In Belgien entwickelte sich das Pilotprojekt zu stadtweiten Programmen in Antwerpen, Gent und Leuven. In Afrika wurde die Initiative an Schulen in mehreren Städten Burkina Fasos sowie im Senegal, in der Demokratischen Republik Kongo und in Uganda umgesetzt. In Asien fanden Aktivitäten an Schulen in Indonesien und Vietnam statt. In Lateinamerika trägt die Initiative den Namen „Ideas that Nurture“ und befindet sich derzeit in Quito (Ecuador) in der Pilotphase.",
+        url: "https://www.rikolto.org/issues/good-food-at-school"
+      },
+      {
+        title: "Food for Life",
+        stat: "250.000 Kinder · 598 Einrichtungen",
+        text: "Food for Life ist ein Programm der gemeinnützigen britischen Organisation Soil Association. Ziel ist es, die Ernährungskultur im Vereinigten Königreich grundlegend zu verändern – vom Anbau bis auf den Teller. Im Mittelpunkt steht eine gesündere Ernährungskultur, die hochwertige und ausgewogene Mahlzeiten mit nachhaltiger Beschaffung, Ernährungsbildung und lokaler Lebensmittelproduktion verbindet. Das Programm setzt sich für frisch zubereitete Speisen, saisonale und regionale Zutaten sowie Bio-Lebensmittel ein. Darüber hinaus fördert es Kochaktivitäten, Schulgärten und Besuche auf landwirtschaftlichen Betrieben. Für Anbieter von Gemeinschaftsverpflegung gibt es außerdem die Zertifizierung Food for Life Served Here, mit der die Einhaltung bestimmter Qualitäts- und Nachhaltigkeitsstandards ausgezeichnet wird. Laut dem Bericht 2024–2025 erreichte die Initiative 250.000 Kinder an 598 Bildungseinrichtungen.",
+        url: "https://www.foodforlife.org.uk/"
+      }
+    ],
+
+    faqs: [
+      {
+        id: 1,
+        q: "1. Was ist das Projekt „Pilotschule Ernährungskultur“?",
+        a: [
+          "Das Projekt „Pilotschule Ernährungskultur für Stuttgart“ gibt Schulen in Stuttgart die Möglichkeit, ein ganzheitliches und inklusives Konzept zur Schulernährung und Ernährungsbildung zu erproben. Die teilnehmenden Schulen entwickeln Schritt für Schritt Ansätze, um ihre Ernährungskultur zu verbessern. Ziel ist es, gute und nachhaltige Ernährung langfristig und strukturell im Schulalltag zu verankern."
+        ]
+      },
+      {
+        id: 2,
+        q: "2. Was sind die Ziele des Projekts?",
+        a: [
+          "Ziel des Projekts ist es, eine nachhaltige und inklusive Ernährungskultur an Stuttgarter Schulen zu etablieren. Schüler*innen sollen darin gestärkt werden, Ernährung besser zu verstehen und selbstbestimmte Ernährungsentscheidungen zu treffen. Darüber hinaus möchte das Projekt das Bewusstsein für Nachhaltigkeit und Klimaschutz fördern und Einblicke in Berufsfelder der Ernährungs- und Agrarbranche ermöglichen."
+        ]
+      },
+      {
+        id: 3,
+        q: "3. Welche Schulen können teilnehmen?",
+        a: [
+          "Jede Schule in Stuttgart, die Interesse hat, kann teilnehmen – unabhängig von ihrer Größe. Wir freuen uns über alle Schulen, die ihre Ernährungskultur aktiv weiterentwickeln möchten."
+        ]
+      },
+      {
+        id: 4,
+        q: "4. Wer ist am Projekt beteiligt?",
+        a: [
+          "Das Projekt wird vom Ernährungsrat StadtRegion Stuttgart in Zusammenarbeit mit der Universität Hohenheim durchgeführt."
+        ],
+        showUohLogo: true,
+        uohBadgeText: "Kooperationspartner: Universität Hohenheim"
+      },
+      {
+        id: 5,
+        q: "5. Was bedeutet die Teilnahme für eine Schule?",
+        a: [
+          "Ziel des Programms ist es, die gesamte Schulgemeinschaft aktiv einzubeziehen. Dazu gehören Schulleitung, Lehrkräfte, Schüler*innen, Verwaltungspersonal und weitere Beteiligte. Gemeinsam gestalten sie die Ernährungskultur an ihrer Schule und entwickeln praxisnahe Ansätze, die sich direkt im Schulalltag umsetzen lassen.",
+          "Der Ernährungsrat StadtRegion Stuttgart begleitet und berät die Schulen während des gesamten Prozesses und unterstützt sie bei der Entwicklung und Umsetzung ihrer Ideen."
+        ]
+      },
+      {
+        id: 6,
+        q: "6. Welche Aktivitäten finden an den Schulen statt?",
+        a: [
+          "Alle Aktivitäten finden direkt an der jeweiligen Schule statt. Das Programm ist flexibel gestaltet und wird an die individuellen Bedürfnisse, Möglichkeiten und Rahmenbedingungen jeder Schule angepasst."
+        ]
+      },
+      {
+        id: 7,
+        q: "7. Wie lange dauert das Pilotprojekt?",
+        a: [
+          "Die fünf verpflichtenden Module sollen innerhalb eines Jahres abgeschlossen werden. Je nachdem, wie viele zusätzliche optionale Module eine Schule auswählt, kann sich die Projektdauer entsprechend verkürzen oder verlängern."
+        ]
+      },
+      {
+        id: 8,
+        q: "8. Ist die Teilnahme kostenpflichtig?",
+        a: [
+          "Nein. Die Teilnahme ist freiwillig und kostenlos. Alle Aktivitäten werden so gestaltet, dass sie an die jeweiligen Voraussetzungen und Möglichkeiten der Schule angepasst werden können. Dadurch sollen möglichst keine zusätzlichen Kosten entstehen."
+        ]
+      },
+      {
+        id: 9,
+        q: "9. Was passiert nach der Pilotphase?",
+        a: [
+          "Nach der Pilotphase soll die Schule die Möglichkeit haben, die Initiative als festes Programm weiterzuführen und die praxisorientierte Ernährungsbildung langfristig im Schulalltag zu verankern.",
+          "Das Besondere am Programm ist sein flexibler und iterativer Ansatz: Die Erfahrungen aus der Umsetzung fließen kontinuierlich in die Weiterentwicklung ein, sodass das Programm Schritt für Schritt verbessert und an die Bedürfnisse der Schule angepasst werden kann."
+        ]
+      },
+      {
+        id: 10,
+        q: "10. Wie können weitere Schulen mitmachen?",
+        a: [
+          "Ganz einfach: Nehmen Sie per E-Mail oder über unser Kontaktformular auf der Website Kontakt mit uns auf! Wir freuen uns, von Ihnen zu hören, beantworten gerne Ihre Fragen und informieren Sie über die nächsten Schritte."
+        ]
+      },
+      {
+        id: 11,
+        q: "11. An wen kann ich mich bei Fragen wenden?",
+        a: [
+          "Bei Fragen können Sie sich jederzeit an den Ernährungsrat StadtRegion Stuttgart wenden – per E-Mail oder über das Kontaktformular auf unserer Website. Wir freuen uns auf Ihre Nachricht!"
+        ]
+      }
     ]
   },
 
@@ -326,6 +450,8 @@ window.ERS_PAGE_CONTENT = {
       toc4: "4. How the Project Works at School",
       toc5: "5. Workload & Division of Roles",
       toc6: "6. Modules, Topics & Content (1–11)",
+      toc7: "7. Similar Initiatives",
+      toc8: "8. FAQ",
       teaserText:
         "Interested in developing your school into a Pilot School for Food Culture? We’d love to hear from you—whether you are a principal, teacher, parent, guardian, or partner!",
       btnContact: "Get in touch",
@@ -413,6 +539,17 @@ window.ERS_PAGE_CONTENT = {
       filterOpt: "Optional in Year 1 (6)",
       btnExpandAll: "Expand all details",
       btnCollapseAll: "Collapse all",
+
+      s7Question: "Not convinced yet?",
+      s7Title: "7. Other Successful Initiatives",
+      s7Lead: "Discover other successful initiatives using similar whole-school food approaches.",
+      moreInfoLink: "Learn more ↗",
+
+      s8Question: "Answers at a Glance",
+      s8Title: "8. Frequently Asked Questions (FAQ)",
+      faqCount: "11 common questions about participating",
+      btnExpandFaq: "Expand all answers",
+      btnCollapseFaq: "Collapse all",
 
       creditsCollab:
         "This project was developed through a collaboration between Ernährungsrat StadtRegion Stuttgart and the University of Hohenheim.",
@@ -614,6 +751,117 @@ window.ERS_PAGE_CONTENT = {
           "Supervisors/parents are invited to specific events/meetings so that they can contribute to implementing sustainable school food and all related activities: yes/no"
         ],
         tip: "Invite supervisors/parents to the dining area to learn about the vision/goals and try the school meals."
+      }
+    ],
+
+    initiatives: [
+      {
+        title: "SchoolFood4Change (SF4C)",
+        stat: "600+ Schools · 18 Cities · 12 Countries",
+        text: "SchoolFood4Change (SF4C) is an EU-funded project through which the Whole School Food Approach (WSFA) was developed. Launched in January 2022 with the goal of reaching two million people across the EU and engaging over 3,000 schools, it forms the holistic foundation of Stuttgart’s Pilot School program. The WSFA addresses food comprehensively across four pillars: policy and leadership, food and sustainability, education and learning, and community and partnerships. To date, the approach has been tested across more than 600 schools in 18 cities and twelve European countries.",
+        url: "https://schoolfood4change.eu/"
+      },
+      {
+        title: "The Copenhagen Model",
+        stat: "90% Organic · 900 Public Kitchens",
+        text: "The Copenhagen House of Food is a non-profit organization founded in Denmark in 2007. It created the Copenhagen Model—a holistic approach to transforming public catering that improves nutrition, quality, and sustainability. Working alongside the City of Copenhagen, a central goal was to raise the share of organic ingredients in public kitchens to 90 percent by 2015. This ambitious target was achieved without increasing food budgets, involving 900 public kitchens in total. Since then, the organization has expanded its work across Denmark, supporting professional kitchens and institutions nationwide.",
+        url: "https://kbh-madhus.webflow.io/english/aboutus"
+      },
+      {
+        title: "Good Food at School",
+        stat: "450+ Schools · 77,000+ Students · 11 Countries",
+        text: "Rikolto is an international NGO spreading the Whole School Food Approach (WSFA) across Africa, Asia, Europe, and Latin America. Through its Good Food at School (GF@S) initiative, Rikolto pursues a clear goal: giving all students access to healthy, safe, and sustainably produced food. The initiative spans five action areas: food environments, food supply chains, food education and literacy, school communities, and policy and governance. By 2025, GF@S had been implemented in eleven countries, reaching over 450 schools and more than 77,000 students. In Europe, Rikolto supports SchoolFood4Change (SF4C), and in Belgium its pilot grew into citywide programs in Antwerp, Ghent, and Leuven. In Africa, activities ran in cities across Burkina Faso, Senegal, the Democratic Republic of Congo, and Uganda; in Asia, in Indonesia and Vietnam; and in Latin America, under the name “Ideas that Nurture,” currently piloted in Quito (Ecuador).",
+        url: "https://www.rikolto.org/issues/good-food-at-school"
+      },
+      {
+        title: "Food for Life",
+        stat: "250,000 Children · 598 Institutions",
+        text: "Food for Life is a program run by the UK charity Soil Association aiming to transform food culture across the United Kingdom from farm to fork. At its core is a healthier food culture linking high-quality, balanced meals with sustainable procurement, food education, and local food production. The program champions freshly prepared meals, seasonal and regional ingredients, and organic food, while promoting cooking activities, school gardens, and farm visits. Caterers can also earn the Food for Life Served Here certification recognizing strict quality and sustainability standards. According to its 2024–2025 report, the initiative reached 250,000 children across 598 educational institutions.",
+        url: "https://www.foodforlife.org.uk/"
+      }
+    ],
+
+    faqs: [
+      {
+        id: 1,
+        q: "1. What is the “Pilot School for Food Culture” project?",
+        a: [
+          "The “Pilot School for Food Culture for Stuttgart” project gives schools in Stuttgart the opportunity to test a holistic and inclusive concept for school meals and food education. Participating schools develop step-by-step approaches to improve their food culture, with the goal of anchoring good, sustainable food permanently and structurally in everyday school life."
+        ]
+      },
+      {
+        id: 2,
+        q: "2. What are the project’s goals?",
+        a: [
+          "The project aims to establish a sustainable and inclusive food culture in Stuttgart schools. Students are empowered to better understand food and make self-determined dietary choices. In addition, the project fosters awareness of sustainability and climate protection and offers insights into careers in the food and agriculture sectors."
+        ]
+      },
+      {
+        id: 3,
+        q: "3. Which schools can participate?",
+        a: [
+          "Any interested school in Stuttgart can participate—regardless of its size. We welcome all schools that want to actively develop their food culture."
+        ]
+      },
+      {
+        id: 4,
+        q: "4. Who is involved in running the project?",
+        a: [
+          "The project is carried out by the Food Policy Council Stuttgart Region (Ernährungsrat StadtRegion Stuttgart) in collaboration with the University of Hohenheim."
+        ],
+        showUohLogo: true,
+        uohBadgeText: "Collaboration partner: University of Hohenheim"
+      },
+      {
+        id: 5,
+        q: "5. What does participation mean for a school?",
+        a: [
+          "The program aims to actively involve the entire school community—including school leadership, teachers, students, administrative staff, and other stakeholders. Together, they shape their school’s food culture and develop practical approaches that fit directly into everyday school life.",
+          "The Food Policy Council Stuttgart Region guides and advises schools throughout the entire process, supporting them in developing and implementing their ideas."
+        ]
+      },
+      {
+        id: 6,
+        q: "6. What activities take place at the schools?",
+        a: [
+          "All activities take place directly at the respective school. The program is flexibly designed and tailored to each school’s individual needs, capacities, and local conditions."
+        ]
+      },
+      {
+        id: 7,
+        q: "7. How long does the pilot project last?",
+        a: [
+          "The five mandatory core modules are designed to be completed within one year. Depending on how many additional optional modules a school chooses, the project duration can be shortened or extended accordingly."
+        ]
+      },
+      {
+        id: 8,
+        q: "8. Is there a fee to participate?",
+        a: [
+          "No. Participation is voluntary and free of charge. All activities are tailored to match the school’s existing capacities and resources so that additional costs are avoided wherever possible."
+        ]
+      },
+      {
+        id: 9,
+        q: "9. What happens after the pilot phase?",
+        a: [
+          "After the pilot phase, the school has the opportunity to continue the initiative as a permanent program and anchor practice-oriented food education in everyday school life long-term.",
+          "What makes the program special is its flexible, iterative approach: lessons learned during implementation continuously feed back into further development, allowing the program to improve step by step and adapt to the school’s needs."
+        ]
+      },
+      {
+        id: 10,
+        q: "10. How can additional schools get involved?",
+        a: [
+          "It’s simple: get in touch with us by email or via the contact form on our website! We look forward to hearing from you, answering your questions, and sharing the next steps."
+        ]
+      },
+      {
+        id: 11,
+        q: "11. Who can I contact if I have questions?",
+        a: [
+          "If you have any questions, you can contact the Food Policy Council Stuttgart Region at any time—by email or via the contact form on our website. We look forward to your message!"
+        ]
       }
     ]
   }

@@ -7,7 +7,8 @@
   const state = {
     lang: "de", // Defaults to German to match ernaehrungsrat-stuttgart.de
     filter: "all",
-    openModules: new Set([1]) // Module 1 open by default so visitors immediately see the detail pattern
+    openModules: new Set([1]), // Module 1 open by default so visitors immediately see the detail pattern
+    openFaqs: new Set([1]) // FAQ 1 open by default
   };
 
   function data() {
@@ -128,6 +129,84 @@
     updateExpandAllLabel();
   }
 
+  function renderInitiatives() {
+    const container = document.getElementById("initiativesList");
+    if (!container) return;
+    const moreLbl = data().ui.moreInfoLink;
+
+    container.innerHTML = data()
+      .initiatives.map(
+        (item) => `
+        <article class="initiative-card">
+          <div class="initiative-head">
+            <h3>${item.title}</h3>
+            <span class="initiative-stat">${item.stat}</span>
+          </div>
+          <p>${item.text}</p>
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="initiative-link">${moreLbl}</a>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  function updateExpandFaqLabel() {
+    const faqs = data().faqs;
+    const allOpen = faqs.length > 0 && faqs.every((f) => state.openFaqs.has(f.id));
+    const btn = document.getElementById("toggleAllFaq");
+    if (btn) {
+      btn.textContent = allOpen ? data().ui.btnCollapseFaq : data().ui.btnExpandFaq;
+    }
+  }
+
+  function renderFaqs() {
+    const container = document.getElementById("faqAccordion");
+    if (!container) return;
+
+    container.innerHTML = data()
+      .faqs.map((f) => {
+        const isOpen = state.openFaqs.has(f.id);
+        const paragraphs = f.a.map((p) => `<p>${p}</p>`).join("");
+        const uohMarkup = f.showUohLogo
+          ? `<div class="faq-uoh-inline"><img src="assets/uni-hohenheim-logo.svg" alt="Universität Hohenheim Logo" /><span>${f.uohBadgeText}</span></div>`
+          : "";
+
+        return `
+          <article class="faq-item ${isOpen ? "is-open" : ""}" data-faq-id="${f.id}">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="${isOpen}"
+              aria-controls="faq-panel-${f.id}"
+            >
+              <span class="faq-question">${f.q}</span>
+              <span class="accordion-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-${f.id}">
+              ${paragraphs}
+              ${uohMarkup}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    container.querySelectorAll(".faq-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const card = trigger.closest(".faq-item");
+        const id = Number(card.getAttribute("data-faq-id"));
+        if (state.openFaqs.has(id)) {
+          state.openFaqs.delete(id);
+        } else {
+          state.openFaqs.add(id);
+        }
+        renderFaqs();
+      });
+    });
+
+    updateExpandFaqLabel();
+  }
+
   function setupScrollSpy() {
     const sections = Array.from(document.querySelectorAll(".content-block"));
     const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
@@ -195,6 +274,23 @@
       });
       renderModules();
     });
+
+    // Expand / Collapse all FAQs
+    const toggleFaqBtn = document.getElementById("toggleAllFaq");
+    if (toggleFaqBtn) {
+      toggleFaqBtn.addEventListener("click", () => {
+        const faqs = data().faqs;
+        const allOpen = faqs.every((f) => state.openFaqs.has(f.id));
+        faqs.forEach((f) => {
+          if (allOpen) {
+            state.openFaqs.delete(f.id);
+          } else {
+            state.openFaqs.add(f.id);
+          }
+        });
+        renderFaqs();
+      });
+    }
   }
 
   function renderAll() {
@@ -202,6 +298,8 @@
     renderBenefits();
     renderSemesters();
     renderModules();
+    renderInitiatives();
+    renderFaqs();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
