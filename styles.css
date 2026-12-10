@@ -164,6 +164,7 @@ a {
   font-family: inherit;
   font-size: 1.05rem;
   font-weight: 400;
+  line-height: 1.5;
   color: var(--dark-slate-grey);
   background: transparent;
   border: none;
@@ -1374,8 +1375,8 @@ a {
     overflow-y: auto;
     background-color: var(--white);
     flex-direction: column;
-    align-items: stretch;
-    padding: 0.75rem 5% 1.25rem;
+    align-items: flex-start;
+    padding: 1rem 5%;
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -1383,31 +1384,21 @@ a {
     display: flex;
   }
 
-  .nav-dropdown {
-    width: 100%;
-    border-bottom: 1px solid rgba(9, 76, 66, 0.08);
-  }
-
   .navbar2_link {
-    width: 100%;
-    justify-content: space-between;
-    padding: 0.85rem 0;
+    padding: 0.65rem 0;
   }
 
   .navbar2_dropdown-list {
     position: static;
-    min-width: 0;
-    width: 100%;
     border: none;
     background-color: #f4faf8;
-    padding: 0.25rem 0.5rem 0.6rem;
-    margin-bottom: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    margin: 0.15rem 0 0.45rem;
   }
 
   .navbar2_dropdown-list a {
     display: block;
-    padding: 0.65rem 0.75rem;
-    font-size: 0.96rem;
+    padding: 0.45rem 0.5rem;
   }
 
   .mobile-menu-toggle {

@@ -207,68 +207,68 @@
     updateExpandFaqLabel();
   }
 
-  function syncSidebarScroll(activeLink) {
-    if (window.innerWidth <= 991) return;
-    const sidebar = document.querySelector("._2col_image-wrapper");
-    if (!sidebar || !activeLink) return;
-
-    // Near the top of the page, scroll sidebar cleanly back to show the full illustration
-    if (window.scrollY < 160) {
-      sidebar.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-
-    const sidebarRect = sidebar.getBoundingClientRect();
-    const linkRect = activeLink.getBoundingClientRect();
-    const relativeTop = linkRect.top - sidebarRect.top + sidebar.scrollTop;
-    const targetScroll = Math.max(0, relativeTop - sidebar.clientHeight * 0.45);
-    sidebar.scrollTo({ top: targetScroll, behavior: "smooth" });
-  }
-
   function setupScrollSpy() {
     const sections = Array.from(document.querySelectorAll(".content-block"));
     const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
-    let lastActiveId = null;
+    const sidebar = document.querySelector("._2col_image-wrapper");
+    let userScrollingSidebarUntil = 0;
 
-    if (!("IntersectionObserver" in window)) return;
+    if (sidebar) {
+      const pauseAutoSync = () => {
+        userScrollingSidebarUntil = Date.now() + 1800;
+      };
+      sidebar.addEventListener("wheel", pauseAutoSync, { passive: true });
+      sidebar.addEventListener("touchstart", pauseAutoSync, { passive: true });
+      sidebar.addEventListener("pointerdown", pauseAutoSync, { passive: true });
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute("id");
-            if (id === lastActiveId) return;
-            lastActiveId = id;
+    function updateOnScroll() {
+      // 1. Highlight the current section in the Table of Contents
+      const triggerY = window.innerHeight * 0.28;
+      let activeId = sections[0] ? sections[0].getAttribute("id") : null;
 
-            let activeLink = null;
-            tocLinks.forEach((link) => {
-              const isMatch = link.getAttribute("data-section") === id;
-              link.classList.toggle("active", isMatch);
-              if (isMatch) activeLink = link;
-            });
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          activeId = sec.getAttribute("id");
+        }
+      }
 
-            syncSidebarScroll(activeLink);
-          }
-        });
-      },
-      { rootMargin: "-22% 0px -62% 0px", threshold: 0 }
-    );
+      tocLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("data-section") === activeId);
+      });
 
-    sections.forEach((sec) => observer.observe(sec));
+      // 2. Smoothly scroll the sticky left sidebar proportionally with the main page
+      if (sidebar && window.innerWidth > 991 && Date.now() > userScrollingSidebarUntil) {
+        const maxPageScroll = Math.max(
+          1,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+        const maxSidebarScroll = Math.max(0, sidebar.scrollHeight - sidebar.clientHeight);
+        if (maxSidebarScroll > 0) {
+          const progress = Math.min(1, Math.max(0, window.scrollY / maxPageScroll));
+          sidebar.scrollTop = progress * maxSidebarScroll;
+        }
+      }
+    }
 
-    // When scrolled right back to the very top, gently return left sidebar to top
+    let rafPending = false;
     window.addEventListener(
       "scroll",
       () => {
-        if (window.innerWidth > 991 && window.scrollY < 120) {
-          const sidebar = document.querySelector("._2col_image-wrapper");
-          if (sidebar && sidebar.scrollTop > 10) {
-            sidebar.scrollTo({ top: 0, behavior: "smooth" });
-          }
+        if (!rafPending) {
+          rafPending = true;
+          window.requestAnimationFrame(() => {
+            updateOnScroll();
+            rafPending = false;
+          });
         }
       },
       { passive: true }
     );
+
+    window.addEventListener("resize", updateOnScroll, { passive: true });
+    updateOnScroll();
   }
 
   function bindEvents() {
