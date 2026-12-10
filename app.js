@@ -207,9 +207,28 @@
     updateExpandFaqLabel();
   }
 
+  function syncSidebarScroll(activeLink) {
+    if (window.innerWidth <= 991) return;
+    const sidebar = document.querySelector("._2col_image-wrapper");
+    if (!sidebar || !activeLink) return;
+
+    // Near the top of the page, scroll sidebar cleanly back to show the full illustration
+    if (window.scrollY < 160) {
+      sidebar.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const sidebarRect = sidebar.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    const relativeTop = linkRect.top - sidebarRect.top + sidebar.scrollTop;
+    const targetScroll = Math.max(0, relativeTop - sidebar.clientHeight * 0.45);
+    sidebar.scrollTo({ top: targetScroll, behavior: "smooth" });
+  }
+
   function setupScrollSpy() {
     const sections = Array.from(document.querySelectorAll(".content-block"));
     const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+    let lastActiveId = null;
 
     if (!("IntersectionObserver" in window)) return;
 
@@ -218,9 +237,17 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute("id");
+            if (id === lastActiveId) return;
+            lastActiveId = id;
+
+            let activeLink = null;
             tocLinks.forEach((link) => {
-              link.classList.toggle("active", link.getAttribute("data-section") === id);
+              const isMatch = link.getAttribute("data-section") === id;
+              link.classList.toggle("active", isMatch);
+              if (isMatch) activeLink = link;
             });
+
+            syncSidebarScroll(activeLink);
           }
         });
       },
@@ -228,6 +255,20 @@
     );
 
     sections.forEach((sec) => observer.observe(sec));
+
+    // When scrolled right back to the very top, gently return left sidebar to top
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (window.innerWidth > 991 && window.scrollY < 120) {
+          const sidebar = document.querySelector("._2col_image-wrapper");
+          if (sidebar && sidebar.scrollTop > 10) {
+            sidebar.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }
+      },
+      { passive: true }
+    );
   }
 
   function bindEvents() {
@@ -237,12 +278,48 @@
       renderAll();
     });
 
-    // Mobile hamburger menu
+    // Mobile hamburger menu + click/tap dropdown accordions
     const mobileBtn = document.getElementById("mobileMenuBtn");
     const mainNav = document.getElementById("mainNav");
-    mobileBtn.addEventListener("click", () => {
+    const dropdowns = Array.from(document.querySelectorAll(".nav-dropdown"));
+
+    function closeAllDropdowns(except) {
+      dropdowns.forEach((dd) => {
+        if (dd !== except) {
+          dd.classList.remove("is-open");
+          const btn = dd.querySelector(".nav-dropdown-toggle");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    mobileBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       const open = mainNav.classList.toggle("is-open");
       mobileBtn.setAttribute("aria-expanded", String(open));
+      if (!open) closeAllDropdowns(null);
+    });
+
+    dropdowns.forEach((dd) => {
+      const toggleBtn = dd.querySelector(".nav-dropdown-toggle");
+      if (!toggleBtn) return;
+      toggleBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains("is-open");
+        closeAllDropdowns(dd);
+        dd.classList.toggle("is-open", willOpen);
+        toggleBtn.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    // Close mobile menu/dropdowns when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".navbar_component")) {
+        closeAllDropdowns(null);
+        mainNav.classList.remove("is-open");
+        mobileBtn.setAttribute("aria-expanded", "false");
+      }
     });
 
     // Print overview button

@@ -161,11 +161,15 @@ a {
   align-items: center;
   gap: 0.35rem;
   padding: 1.25rem 1rem;
+  font-family: inherit;
   font-size: 1.05rem;
   font-weight: 400;
   color: var(--dark-slate-grey);
+  background: transparent;
+  border: none;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition: color 0.16s ease;
 }
 
@@ -177,6 +181,11 @@ a {
 .nav-chevron {
   font-size: 0.72rem;
   opacity: 0.75;
+  transition: transform 0.16s ease;
+}
+
+.nav-dropdown.is-open .nav-chevron {
+  transform: rotate(180deg);
 }
 
 .navbar2_dropdown-list {
@@ -188,10 +197,18 @@ a {
   background-color: #f4faf8;
   padding: 0.5rem;
   border: 1px solid var(--border-subtle);
+  z-index: 20;
 }
 
-.nav-dropdown:hover .navbar2_dropdown-list,
-.nav-dropdown:focus-within .navbar2_dropdown-list {
+@media screen and (min-width: 992px) {
+  .nav-dropdown:hover .navbar2_dropdown-list,
+  .nav-dropdown:focus-within .navbar2_dropdown-list {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.nav-dropdown.is-open .navbar2_dropdown-list {
   display: flex;
   flex-direction: column;
 }
@@ -1353,10 +1370,12 @@ a {
     top: 6rem;
     left: 0;
     right: 0;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
     background-color: var(--white);
     flex-direction: column;
-    align-items: flex-start;
-    padding: 1rem 5%;
+    align-items: stretch;
+    padding: 0.75rem 5% 1.25rem;
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -1364,8 +1383,31 @@ a {
     display: flex;
   }
 
+  .nav-dropdown {
+    width: 100%;
+    border-bottom: 1px solid rgba(9, 76, 66, 0.08);
+  }
+
   .navbar2_link {
-    padding: 0.65rem 0;
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.85rem 0;
+  }
+
+  .navbar2_dropdown-list {
+    position: static;
+    min-width: 0;
+    width: 100%;
+    border: none;
+    background-color: #f4faf8;
+    padding: 0.25rem 0.5rem 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .navbar2_dropdown-list a {
+    display: block;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.96rem;
   }
 
   .mobile-menu-toggle {
